@@ -1,9 +1,9 @@
 require('dotenv').config()
-const { Pool } = require('pg') //this is a class from Pg, better for multiple requests
+const { Pool } = require('pg')
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: process.env.NODE_ENV === 'test' ? false : { rejectUnauthorized: false },
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
 })
 
 module.exports = pool
