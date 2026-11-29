@@ -20,7 +20,7 @@ app.use(helmet())
 
 app.use(
     cors({
-        origin: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:5500', 'https://notes-app-js.onrender.com', 'https://notes-app-jsadd.netlify.app'],
+        origin: ['http://localhost', 'http://localhost:80', 'http://localhost:8080', 'http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:5500', 'https://notes-app-js.onrender.com', 'https://notes-app-jsadd.netlify.app'],
     }),
 )
 
