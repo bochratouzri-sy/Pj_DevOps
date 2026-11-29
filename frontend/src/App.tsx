@@ -1,4 +1,4 @@
-import NotesContainer from './components/notes-container'
+﻿import NotesContainer from './components/notes-container'
 import { NotesContext } from './context/NotesContext'
 import type { NoteType, FilterOption, Category } from './context/NotesContext'
 import { useEffect, useState } from 'react'
@@ -9,7 +9,7 @@ import NoteModal from './components/note-modal'
 import ErrorBanner from './components/error-banner'
 
 //swap this for Render URL when deployed
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3000' : '')
 
 type DbNoteType = {
     id: string
@@ -143,3 +143,4 @@ function App() {
 }
 
 export default App
+
