@@ -1,0 +1,14 @@
+name: Build
+
+on:
+  workflow_call:
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image backend
+        run: docker build -t notes-backend:ci .
+      - name: Build image frontend
+        run: docker build -t notes-frontend:ci ./frontend
